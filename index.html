@@ -1,1 +1,133 @@
-PLACEHOLDER_INDEX
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دامینو | دامنه‌ی خاص برای پروژه‌ی خاص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="bg" aria-hidden="true"><filter id="t" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .005" numOctaves="3" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .48  0 0 0 0 .42  0 0 0 0 .94  1 0 0 0 0"/><feComponentTransfer><feFuncA id="ft" type="discrete" tableValues="0 1"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#t)" opacity=".4"/></svg>
+
+<div class="wrap">
+  <div class="top">
+    <div class="logo">DOMAINO</div>
+    <nav><a href="#list">دامنه‌ها</a><a href="#sell">خرید دامنه‌ی شما</a><a href="#how">روش خرید</a><a href="#faq">سوال‌ها</a></nav>
+    <div class="grp"><button class="btn" id="auth" type="button">ورود</button><button class="btn" id="cart" type="button">سبد خرید: <span id="cnt">۰</span></button></div>
+  </div>
+
+  </div>
+<div id="v-home"><div class="wrap">
+  <section class="hero">
+    <h1>اسم پروژه‌ات رو<br><span>همین‌جا شکار کن</span></h1>
+    <p class="lead">دامنه‌های کوتاه و خوش‌آهنگ، آماده‌ی انتقال به نام تو. اسم بنویس تا فهرست فیلتر بشه.</p>
+    <form class="search box" id="sf" role="search">
+      <input id="q" type="search" dir="auto" placeholder="مثلا: bazar یا qalam.ir" aria-label="جستجوی دامنه" autocomplete="off">
+      <button type="submit">جستجو</button>
+    </form>
+    <div class="chips" id="chips" role="group" aria-label="فیلتر پسوند">
+      <button class="chip" type="button" data-t="" aria-pressed="true">همه</button>
+      <button class="chip" type="button" data-t=".com" aria-pressed="false">.com</button>
+      <button class="chip" type="button" data-t=".ir" aria-pressed="false">.ir</button>
+      <button class="chip" type="button" data-t=".io" aria-pressed="false">.io</button>
+      <button class="chip" type="button" data-t=".app" aria-pressed="false">.app</button>
+    </div>
+  </section>
+</div>
+
+<div class="marq" aria-hidden="true"><div id="mq"><span>انتقال سریع</span><span>★</span><span>قیمت شفاف</span><span>★</span><span>بدون هزینه‌ی پنهان</span><span>★</span><span>پشتیبانی فارسی</span><span>★</span></div></div>
+
+<main class="wrap">
+  <section class="panel box" id="list" aria-labelledby="pt">
+    <div class="bar"><i></i><i></i><i></i><span id="pt">دامنه‌های آماده‌ی خرید</span><b id="total"></b></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+  <section id="sell" class="sell box" aria-labelledby="st">
+    <div class="sp"><h2 id="st">خرید دامنه‌ی شما</h2><p>دامنه‌ای داری که ازش استفاده نمی‌کنی؟ اسمش و قیمتی که می‌خوای رو بنویس. ما بررسی می‌کنیم و جواب می‌دیم.</p></div>
+    <form class="sform" id="sf2" novalidate>
+      <label for="dn">نام دامنه</label>
+      <div class="dg"><input id="dn" type="text" dir="ltr" placeholder="mysite" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false"><select id="dt2" aria-label="پسوند دامنه"><option>.com</option><option>.ir</option><option>.io</option><option>.app</option><option>.co</option><option>.dev</option><option>.shop</option><option>.net</option><option>.org</option></select></div>
+      <label for="dp">قیمت پیشنهادی (تومان)</label>
+      <input id="dp" type="text" inputmode="numeric" placeholder="مثلا 5,000,000" autocomplete="off">
+      <small id="dpv"></small>
+      <label for="dc">ایمیل یا شماره تماس</label>
+      <input id="dc" type="text" dir="ltr" placeholder="you@example.com" autocomplete="off">
+      <p class="err" id="er" role="alert"></p>
+      <button class="btn" type="submit">ثبت درخواست</button>
+    </form>
+    <div class="done" id="done" hidden role="status">
+      <h3>درخواستت ثبت شد</h3>
+      <p><b id="dd" dir="ltr"></b> با قیمت پیشنهادی <b id="dpp"></b></p>
+      <p>بعد از بررسی، از همان راه تماسی که نوشتی جواب می‌دیم. (در این نسخه‌ی نمونه اطلاعات جایی ارسال نمی‌شود.)</p>
+      <button class="btn" type="button" id="again">ثبت دامنه‌ی دیگر</button>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="ht">
+    <h2 id="ht">خرید در سه قدم</h2>
+    <div class="how">
+      <div class="box"><span class="n">۱</span><h3>انتخاب کن</h3><p>دامنه‌ی دلخواهت رو پیدا کن و به سبد اضافه کن.</p></div>
+      <div class="box"><span class="n">۲</span><h3>پرداخت کن</h3><p>قیمت همونیه که روی کارت می‌بینی، بدون اضافه.</p></div>
+      <div class="box"><span class="n">۳</span><h3>تحویل بگیر</h3><p>دامنه رو به حساب ثبت‌کننده‌ی خودت منتقل می‌کنیم.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="ft2">
+    <h2 id="ft2">سوال‌های پرتکرار</h2>
+    <details class="box"><summary>انتقال دامنه چقدر طول می‌کشه؟</summary><div class="ans"><p>بعد از پرداخت، معمولا بین چند ساعت تا دو روز کاری.</p></div></details>
+    <details class="box"><summary>قیمت‌ها سالانه‌ست؟</summary><div class="ans"><p>نه، قیمت روی کارت مبلغ خرید دامنه است. هزینه‌ی تمدید سالانه جداست و قبل از پرداخت نشون داده می‌شه.</p></div></details>
+    <details class="box"><summary>دامنه‌ی من توی لیست نیست، چی کار کنم؟</summary><div class="ans"><p>اسمش رو توی نوار جستجو بنویس. اگه نتیجه‌ای نبود، همون‌جا بهت می‌گیم.</p></div></details>
+  </section>
+
+  <footer class="box">
+    <h2>DOMAINO.IR</h2>
+    <div class="fl">
+      <ul><li><a href="#">اینستاگرام</a></li><li><a href="#">لینکدین</a></li><li><a href="#">ایکس</a></li><li><a href="#">گیت‌هاب</a></li></ul>
+      <div class="fr"><button class="btn" type="button" id="up">برو بالا</button><p>دامنه‌ها و قیمت‌های این صفحه نمونه هستند.</p></div>
+    </div>
+  </footer>
+</main>
+</div>
+
+<main class="wrap view" id="v-login" hidden>
+<h2 class="vt">ورود یا ثبت‌نام</h2>
+<div class="auth box"><div class="tabs"><button type="button" data-m="in" aria-pressed="true">ورود</button><button type="button" data-m="up" aria-pressed="false">ثبت‌نام</button></div>
+<form class="fm" id="af" novalidate>
+<div class="fg" data-up hidden><label for="an">نام</label><input id="an" autocomplete="name"></div>
+<div class="fg"><label for="au">نام کاربری</label><input id="au" dir="ltr" autocomplete="username"></div>
+<div class="fg" data-up hidden><label for="ae">ایمیل</label><input id="ae" dir="ltr" autocomplete="email"></div>
+<div class="fg"><label for="ap">رمز عبور</label><input id="ap" type="password" dir="ltr" autocomplete="current-password"></div>
+<p class="err" id="aerr" role="alert"></p>
+<button class="btn" id="as" type="submit">ورود</button>
+</form></div>
+</main>
+
+<main class="wrap view" id="v-profile" hidden>
+<h2 class="vt">پروفایل من</h2>
+<div class="pg">
+<section class="box pc c1"><div class="av" id="pav"></div><h3 id="pn"></h3><p dir="ltr" id="pu"></p><button class="btn" id="lo" type="button">خروج از حساب</button></section>
+<section class="box pc"><h3>ویرایش اطلاعات</h3><form class="fm" id="pf" novalidate><div class="fg"><label for="pfn">نام</label><input id="pfn"></div><div class="fg"><label for="pfe">ایمیل</label><input id="pfe" dir="ltr"></div><div class="fg"><label for="pfp">رمز جدید (اختیاری)</label><input id="pfp" type="password" dir="ltr" autocomplete="new-password"></div><p class="err" id="perr" role="alert"></p><button class="btn" type="submit">ذخیره</button></form></section>
+<section class="box pc wide"><h3>دامنه‌های خریداری‌شده</h3><div id="pord"></div></section>
+<section class="box pc wide"><h3>درخواست‌های فروش من</h3><div id="preq"></div></section>
+</div>
+</main>
+
+<main class="wrap view ad" id="v-admin" hidden>
+<h2 class="vt">پنل مدیریت</h2>
+<div class="chips" role="group" aria-label="بخش‌های پنل"><button class="chip" type="button" data-t="dash">نمای کلی</button><button class="chip" type="button" data-t="req">درخواست‌های فروش</button><button class="chip" type="button" data-t="dom">دامنه‌ها</button><button class="chip" type="button" data-t="ord">سفارش‌ها</button><button class="chip" type="button" data-t="usr">کاربران</button><button class="btn" id="alo" type="button">خروج</button></div>
+<section class="ap" id="t-dash"><div class="st" id="stats"></div><div class="pnl box"><h3>فروش به تفکیک پسوند</h3><div id="bars"></div></div></section>
+<section class="ap" id="t-req" hidden><div class="tw box"><table><thead><tr><th>دامنه</th><th>قیمت پیشنهادی</th><th>تماس</th><th>کاربر</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rtb"></tbody></table></div></section>
+<section class="ap" id="t-dom" hidden><form class="pnl box af" id="adf" novalidate><label>نام دامنه<input id="adn" dir="ltr" placeholder="mysite" autocomplete="off"></label><label>پسوند<select id="adt"><option>.com</option><option>.ir</option><option>.io</option><option>.app</option><option>.co</option><option>.dev</option><option>.shop</option></select></label><label>قیمت (تومان)<input id="adp" inputmode="numeric" autocomplete="off"></label><label>برچسب<select id="adb"><option value="">بدون برچسب</option><option>جدید</option><option>داغ</option><option>ویژه</option></select></label><p class="err" id="aderr" role="alert"></p><button class="btn" type="submit">افزودن دامنه</button></form><div class="tw box"><table><thead><tr><th>دامنه</th><th>قیمت (تومان)</th><th>برچسب</th><th>عملیات</th></tr></thead><tbody id="dtb"></tbody></table></div></section>
+<section class="ap" id="t-ord" hidden><div class="tw box"><table><thead><tr><th>شماره</th><th>کاربر</th><th>دامنه‌ها</th><th>مبلغ</th><th>تاریخ</th></tr></thead><tbody id="otb"></tbody></table></div></section>
+<section class="ap" id="t-usr" hidden><div class="tw box"><table><thead><tr><th>نام</th><th>نام کاربری</th><th>ایمیل</th><th>تعداد خرید</th><th>عملیات</th></tr></thead><tbody id="utb"></tbody></table></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><span id="dt">سبد خرید</span><button class="x" type="button" id="dx" aria-label="بستن">✕</button></div><ul class="items" id="items"></ul><div class="df" id="df"><div class="tot"><span>جمع کل</span><span id="sum"></span></div><button class="btn" type="button" id="pay">ادامه‌ی خرید</button></div></dialog>
+<div class="toast box" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
