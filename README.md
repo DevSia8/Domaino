@@ -4,40 +4,32 @@
 
 **دامینو** یک مارکت‌پلیس دامنه‌ی فارسی است: جست‌وجوی دامنه، فیلتر پسوندها، سبد خرید و ورود کاربر.
 
-## امکانات
-- جست‌وجوی دامنه با فیلتر پسوند (`.com`، `.ir`، `.io`، `.app`)
-- سبد خرید و ثبت سفارش
-- رابط کاربری راست‌به‌چپ و فارسی
-- ورود و ثبت‌نام کاربر
+## نسخه‌ی ۲
+نسخه‌ی دوم با بهبود رابط کاربری، جست‌وجوی سریع‌تر و تجربه‌ی بهتر در موبایل منتشر شده است.
 
 ## اجرا
-فایل‌ها را کنار هم بگذارید و `index.html` را در مرورگر باز کنید. بدون بیلد و بدون وابستگی.
+فایل `index.html` را در مرورگر باز کنید. هیچ وابستگی یا مرحله‌ی بیلدی لازم نیست.
 
-## ساختار
-- `index.html` — صفحه‌ی اصلی
-- `style.css` — استایل‌ها
-- `script.js` — منطق جست‌وجو، سبد خرید و ورود
+## فایل‌ها
+- `index.html` ساختار صفحه
+- `style.css` استایل‌ها
+- `script.js` منطق جست‌وجو و سبد خرید
 
 </div>
 
 ---
 
-<div dir="ltr">
+# Domaino
 
-**Domaino** is a Persian domain marketplace: search domains, filter by TLD, cart and user login.
+**Domaino** is a Persian domain marketplace: search domains, filter by extension, manage a cart, and sign in.
 
-## Features
-- Domain search with TLD filters (`.com`, `.ir`, `.io`, `.app`)
-- Shopping cart and checkout flow
-- Right-to-left Persian interface
-- User login and sign-up
+## Version 2
+The second version brings UI improvements, faster search, and a better mobile experience.
 
 ## Run
-Place the files together and open `index.html` in a browser. No build step, no dependencies.
+Open `index.html` in a browser. No dependencies or build step required.
 
-## Structure
-- `index.html` — main page
-- `style.css` — styles
-- `script.js` — search, cart and login logic
-
-</div>
+## Files
+- `index.html` page structure
+- `style.css` styles
+- `script.js` search and cart logic

@@ -136,11 +136,14 @@
     ['home','login','profile','admin'].forEach(function(n){$('v-'+n).hidden=n!==v});
     if(v==='profile')drawProfile();
     if(v==='admin')drawAdmin();
-    $('auth').textContent=S?(S.a?'پنل مدیریت':'پروفایل'):'ورود';
+    drawAuth();$('pop').hidden=true;
     window.scrollTo(0,0);
   }
   function out(){S=null;DB.s('sess',null);show('home');say('از حساب خارج شدی')}
-  $('auth').addEventListener('click',function(){show(S?(S.a?'admin':'profile'):'login')});
+  $('auth').addEventListener('click',function(){
+    if(!S){show('login');return}
+    var o=$('pop').hidden;if(o)drawPop();$('pop').hidden=!o;$('auth').setAttribute('aria-expanded',o);
+  });
   document.querySelector('.logo').addEventListener('click',function(){show('home')});
   document.querySelector('.top nav').addEventListener('click',function(e){if(e.target.closest('a'))show('home')});
   $('lo').addEventListener('click',out);$('alo').addEventListener('click',out);
@@ -165,6 +168,7 @@
       else if(u===ADMIN.u||users().some(function(y){return y.u===u}))m='این نام کاربری قبلا گرفته شده.';
       else if(!EM.test(em))m='ایمیل رو درست وارد کن.';
       else if(p.length<6)m='رمز عبور حداقل ۶ کاراکتر باشه.';
+      else if(p!==$('ap2').value)m='رمز عبور و تکرارش یکی نیستن.';
       else{var us=users();us.push({u:u,p:p,n:n,e:em,t:Date.now()});DB.s('users',us);x={u:u}}
     }
     $('aerr').textContent=m;if(m)return;
@@ -196,7 +200,7 @@
     var n=$('pfn').value.trim(),em=$('pfe').value.trim(),np=$('pfp').value,m='';
     if(n.length<2)m='نامت رو بنویس.';else if(!EM.test(em))m='ایمیل رو درست وارد کن.';else if(np&&np.length<6)m='رمز جدید حداقل ۶ کاراکتر باشه.';
     $('perr').textContent=m;if(m)return;
-    var us=users();us.forEach(function(y){if(y.u===S.u){y.n=n;y.e=em;if(np)y.p=np}});DB.s('users',us);drawProfile();say('اطلاعات ذخیره شد');
+    var us=users();us.forEach(function(y){if(y.u===S.u){y.n=n;y.e=em;if(np)y.p=np}});DB.s('users',us);drawProfile();drawAuth();say('اطلاعات ذخیره شد');
   });
 
   function tabs(){
@@ -238,13 +242,73 @@
   $('adp').addEventListener('input',function(){var v=num(this.value);this.value=v?(+v).toLocaleString('en-US'):''});
   $('adf').addEventListener('submit',function(e){
     e.preventDefault();
-    var n=$('adn').value.trim().toLowerCase(),t=$('adt').value,p=+num($('adp').value),m='';
+    var n=$('adn').value.trim().toLowerCase(),t=$('adtp').value,p=+num($('adp').value),m='';
     if(!NAME.test(n))m='نام دامنه رو درست وارد کن (بدون پسوند).';
     else if(!p)m='قیمت رو بنویس.';
     else if(D.some(function(d){return d[0]+d[1]===n+t}))m='این دامنه توی لیسته.';
     $('aderr').textContent=m;if(m)return;
     D.unshift([n,t,p,$('adb').value]);DB.s('domains',D);render();this.reset();drawAdmin();say(n+t+' اضافه شد');
   });
+
+  var TLDS=['.com','.net','.org','.ir','.co.ir','.ac.ir','.org.ir','.net.ir','.id.ir','.io','.app','.dev','.co','.shop','.store','.online','.site','.tech','.ai','.xyz','.me','.info','.biz','.cc','.tv','.ly','.life','.live','.blog','.cloud','.digital','.design','.studio','.agency','.academy','.news','.pro','.art','.fun','.games','.club','.space','.website','.link','.top','.vip','.world','.team','.group'];
+  function picker(el){
+    var v='.com';
+    el.className='tp';
+    el.innerHTML='<button type="button" class="tpb" aria-haspopup="listbox" aria-expanded="false"><b></b><span aria-hidden="true">▾</span></button><div class="tpp" hidden><input class="tps" type="text" dir="ltr" placeholder="جستجوی پسوند..." autocomplete="off" aria-label="جستجوی پسوند"><div class="tpl" role="listbox"></div></div>';
+    var b=el.querySelector('.tpb'),p=el.querySelector('.tpp'),s=el.querySelector('.tps'),l=el.querySelector('.tpl');
+    function fill(){
+      var q=s.value.trim().toLowerCase().replace(/^\./,'');
+      l.innerHTML=TLDS.filter(function(t){return t.indexOf(q)>-1}).map(function(t){return '<button type="button" role="option" class="to" data-v="'+t+'" aria-selected="'+(t===v)+'">'+t+'</button>'}).join('')||'<p class="tpn">پسوندی پیدا نشد.</p>';
+    }
+    function set(t){v=t;b.firstChild.textContent=t}
+    function open(o){p.hidden=!o;b.setAttribute('aria-expanded',o);if(o){s.value='';fill();s.focus()}}
+    function pick(t){set(t);open(false);b.focus()}
+    b.addEventListener('click',function(){open(p.hidden)});
+    l.addEventListener('click',function(e){var o=e.target.closest('.to');if(o)pick(o.dataset.v)});
+    s.addEventListener('input',fill);
+    s.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();var f=l.querySelector('.to');if(f)pick(f.dataset.v)}
+      else if(e.key==='Escape'){e.stopPropagation();open(false);b.focus()}
+    });
+    document.addEventListener('click',function(e){if(!p.hidden&&!el.contains(e.target))open(false)});
+    Object.defineProperty(el,'value',{get:function(){return v},set:set});
+    set(v);
+    var f=el.closest('form');if(f)f.addEventListener('reset',function(){setTimeout(function(){set('.com')})});
+  }
+  picker($('dt2'));picker($('adtp'));
+
+  var EYE='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE0='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+  document.querySelectorAll('input[type=password]').forEach(function(i){
+    var w=document.createElement('div'),b=document.createElement('button');
+    w.className='pw';b.type='button';b.className='eye';b.innerHTML=EYE;b.setAttribute('aria-label','نمایش رمز');
+    i.replaceWith(w);w.appendChild(i);w.appendChild(b);
+    function hide(){i.type='password';b.innerHTML=EYE;b.setAttribute('aria-label','نمایش رمز')}
+    b.addEventListener('click',function(){
+      if(i.type==='password'){i.type='text';b.innerHTML=EYE0;b.setAttribute('aria-label','پنهان کردن رمز')}else hide();
+    });
+    if(i.form)i.form.addEventListener('reset',hide);
+  });
+  function mm(){var a=$('ap2'),x=$('ap').value;a.classList.toggle('bad',!!a.value&&a.value!==x);a.classList.toggle('ok',!!a.value&&a.value===x)}
+  $('ap2').addEventListener('input',mm);$('ap').addEventListener('input',mm);
+  $('af').addEventListener('reset',function(){setTimeout(function(){$('ap2').classList.remove('bad','ok')})});
+
+  function drawAuth(){
+    var n='ورود';
+    if(S){var u=users().filter(function(y){return y.u===S.u})[0];n=S.a?'مدیر':(u&&u.n)||S.u}
+    $('aut').textContent=n;$('aui').hidden=!S;
+    $('auth').setAttribute('aria-haspopup',S?'true':'false');
+  }
+  function drawPop(){
+    var u=S.a?{n:'مدیر سایت',u:S.u,e:''}:(users().filter(function(y){return y.u===S.u})[0]||{n:S.u,u:S.u,e:''});
+    $('pop').innerHTML='<div class="pi2"><b>'+esc(u.n)+'</b><span dir="ltr">@'+esc(u.u)+'</span>'+(u.e?'<span dir="ltr">'+esc(u.e)+'</span>':'')+'</div><button class="btn" type="button" data-p="go">'+(S.a?'پنل مدیریت':'پنل')+'</button><button class="btn red" type="button" data-p="out">خروج از حساب</button>';
+  }
+  $('pop').addEventListener('click',function(e){
+    var b=e.target.closest('[data-p]');if(!b)return;
+    if(b.dataset.p==='out')out();else show(S.a?'admin':'profile');
+  });
+  document.addEventListener('click',function(e){if(!$('pop').hidden&&!$('pop').contains(e.target)&&!$('auth').contains(e.target)){$('pop').hidden=true;$('auth').setAttribute('aria-expanded',false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('pop').hidden=true});
 
   show('home');
   render();
