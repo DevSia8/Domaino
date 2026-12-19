@@ -16,7 +16,7 @@
   <div class="top">
     <div class="logo">DOMAINO</div>
     <nav><a href="#list">دامنه‌ها</a><a href="#sell">خرید دامنه‌ی شما</a><a href="#how">روش خرید</a><a href="#faq">سوال‌ها</a></nav>
-    <div class="grp"><button class="btn" id="auth" type="button">ورود</button><button class="btn" id="cart" type="button">سبد خرید: <span id="cnt">۰</span></button></div>
+    <div class="grp"><button class="btn red" id="alo" type="button" hidden>خروج</button><button class="btn" id="auth" type="button" aria-haspopup="false" aria-expanded="false"><svg id="aui" hidden viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span id="aut">ورود</span></button><div class="pop box" id="pop" hidden></div><button class="btn" id="cart" type="button">سبد خرید: <span id="cnt">۰</span></button></div>
   </div>
 
   </div>
@@ -50,7 +50,7 @@
     <div class="sp"><h2 id="st">خرید دامنه‌ی شما</h2><p>دامنه‌ای داری که ازش استفاده نمی‌کنی؟ اسمش و قیمتی که می‌خوای رو بنویس. ما بررسی می‌کنیم و جواب می‌دیم.</p></div>
     <form class="sform" id="sf2" novalidate>
       <label for="dn">نام دامنه</label>
-      <div class="dg"><input id="dn" type="text" dir="ltr" placeholder="mysite" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false"><select id="dt2" aria-label="پسوند دامنه"><option>.com</option><option>.ir</option><option>.io</option><option>.app</option><option>.co</option><option>.dev</option><option>.shop</option><option>.net</option><option>.org</option></select></div>
+      <div class="dg"><input id="dn" type="text" dir="ltr" placeholder="mysite" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="dt2"></div></div>
       <label for="dp">قیمت پیشنهادی (تومان)</label>
       <input id="dp" type="text" inputmode="numeric" placeholder="مثلا 5,000,000" autocomplete="off">
       <small id="dpv"></small>
@@ -101,6 +101,7 @@
 <div class="fg"><label for="au">نام کاربری</label><input id="au" dir="ltr" autocomplete="username"></div>
 <div class="fg" data-up hidden><label for="ae">ایمیل</label><input id="ae" dir="ltr" autocomplete="email"></div>
 <div class="fg"><label for="ap">رمز عبور</label><input id="ap" type="password" dir="ltr" autocomplete="current-password"></div>
+<div class="fg" data-up hidden><label for="ap2">تکرار رمز عبور</label><input id="ap2" type="password" dir="ltr" autocomplete="new-password"></div>
 <p class="err" id="aerr" role="alert"></p>
 <button class="btn" id="as" type="submit">ورود</button>
 </form></div>
@@ -109,21 +110,26 @@
 <main class="wrap view" id="v-profile" hidden>
 <h2 class="vt">پروفایل من</h2>
 <div class="pg">
-<section class="box pc c1"><div class="av" id="pav"></div><h3 id="pn"></h3><p dir="ltr" id="pu"></p><button class="btn" id="lo" type="button">خروج از حساب</button></section>
+<section class="box pc c1"><div class="av" id="pav"></div><h3 id="pn"></h3><p dir="ltr" id="pu"></p><button class="btn red" id="lo" type="button">خروج از حساب</button></section>
 <section class="box pc"><h3>ویرایش اطلاعات</h3><form class="fm" id="pf" novalidate><div class="fg"><label for="pfn">نام</label><input id="pfn"></div><div class="fg"><label for="pfe">ایمیل</label><input id="pfe" dir="ltr"></div><div class="fg"><label for="pfp">رمز جدید (اختیاری)</label><input id="pfp" type="password" dir="ltr" autocomplete="new-password"></div><p class="err" id="perr" role="alert"></p><button class="btn" type="submit">ذخیره</button></form></section>
 <section class="box pc wide"><h3>دامنه‌های خریداری‌شده</h3><div id="pord"></div></section>
 <section class="box pc wide"><h3>درخواست‌های فروش من</h3><div id="preq"></div></section>
+<section class="box pc wide"><h3>دستگاه‌هایی که وارد حساب هستن</h3><div id="pdev"></div><button class="btn red" id="kall" type="button" hidden>خروج از همه‌ی دستگاه‌های دیگر</button></section>
 </div>
 </main>
 
 <main class="wrap view ad" id="v-admin" hidden>
 <h2 class="vt">پنل مدیریت</h2>
-<div class="chips" role="group" aria-label="بخش‌های پنل"><button class="chip" type="button" data-t="dash">نمای کلی</button><button class="chip" type="button" data-t="req">درخواست‌های فروش</button><button class="chip" type="button" data-t="dom">دامنه‌ها</button><button class="chip" type="button" data-t="ord">سفارش‌ها</button><button class="chip" type="button" data-t="usr">کاربران</button><button class="btn" id="alo" type="button">خروج</button></div>
+<div class="chips" role="group" aria-label="بخش‌های پنل"><button class="chip" type="button" data-t="dash">نمای کلی</button><button class="chip" type="button" data-t="req">درخواست‌های فروش<span class="bdg" id="b-req" hidden></span></button><button class="chip" type="button" data-t="dom">دامنه‌ها</button><button class="chip" type="button" data-t="ord">سفارش‌ها<span class="bdg" id="b-ord" hidden></span></button><button class="chip" type="button" data-t="usr">کاربران</button><button class="chip" type="button" data-t="set">تنظیمات</button></div>
 <section class="ap" id="t-dash"><div class="st" id="stats"></div><div class="pnl box"><h3>فروش به تفکیک پسوند</h3><div id="bars"></div></div></section>
 <section class="ap" id="t-req" hidden><div class="tw box"><table><thead><tr><th>دامنه</th><th>قیمت پیشنهادی</th><th>تماس</th><th>کاربر</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rtb"></tbody></table></div></section>
-<section class="ap" id="t-dom" hidden><form class="pnl box af" id="adf" novalidate><label>نام دامنه<input id="adn" dir="ltr" placeholder="mysite" autocomplete="off"></label><label>پسوند<select id="adt"><option>.com</option><option>.ir</option><option>.io</option><option>.app</option><option>.co</option><option>.dev</option><option>.shop</option></select></label><label>قیمت (تومان)<input id="adp" inputmode="numeric" autocomplete="off"></label><label>برچسب<select id="adb"><option value="">بدون برچسب</option><option>جدید</option><option>داغ</option><option>ویژه</option></select></label><p class="err" id="aderr" role="alert"></p><button class="btn" type="submit">افزودن دامنه</button></form><div class="tw box"><table><thead><tr><th>دامنه</th><th>قیمت (تومان)</th><th>برچسب</th><th>عملیات</th></tr></thead><tbody id="dtb"></tbody></table></div></section>
+<section class="ap" id="t-dom" hidden><form class="pnl box af" id="adf" novalidate><label>نام دامنه<input id="adn" dir="ltr" placeholder="mysite" autocomplete="off"></label><div class="lb"><span>پسوند</span><div id="adtp"></div></div><label>قیمت (تومان)<input id="adp" inputmode="numeric" autocomplete="off"></label><label>برچسب<select id="adb"><option value="">بدون برچسب</option><option>جدید</option><option>داغ</option><option>ویژه</option></select></label><p class="err" id="aderr" role="alert"></p><button class="btn" type="submit">افزودن دامنه</button></form><div class="tw box"><table><thead><tr><th>دامنه</th><th>قیمت (تومان)</th><th>برچسب</th><th>عملیات</th></tr></thead><tbody id="dtb"></tbody></table></div></section>
 <section class="ap" id="t-ord" hidden><div class="tw box"><table><thead><tr><th>شماره</th><th>کاربر</th><th>دامنه‌ها</th><th>مبلغ</th><th>تاریخ</th></tr></thead><tbody id="otb"></tbody></table></div></section>
-<section class="ap" id="t-usr" hidden><div class="tw box"><table><thead><tr><th>نام</th><th>نام کاربری</th><th>ایمیل</th><th>تعداد خرید</th><th>عملیات</th></tr></thead><tbody id="utb"></tbody></table></div></section>
+<section class="ap" id="t-usr" hidden><div class="pnl box af"><label>جستجو<input id="us" placeholder="نام، نام کاربری یا ایمیل" autocomplete="off"></label><label>فیلتر<select id="uf"><option value="">همه‌ی کاربران</option><option value="buy">دارای خرید</option><option value="nobuy">بدون خرید</option><option value="week">ثبت‌نام در ۷ روز اخیر</option></select></label></div><div class="tw box"><table><thead><tr><th>نام</th><th>نام کاربری</th><th>ایمیل</th><th>تاریخ ثبت‌نام</th><th>تعداد خرید</th><th>عملیات</th></tr></thead><tbody id="utb"></tbody></table></div></section>
+<section class="ap" id="t-set" hidden>
+<form class="pnl box af" id="apf" novalidate><h3>تغییر رمز مدیر</h3><label>رمز فعلی<input id="apo" type="password" dir="ltr" autocomplete="current-password"></label><label>رمز جدید<input id="apn" type="password" dir="ltr" autocomplete="new-password"></label><label>تکرار رمز جدید<input id="apr" type="password" dir="ltr" autocomplete="new-password"></label><p class="err" id="aperr" role="alert"></p><button class="btn" type="submit">تغییر رمز</button></form>
+<form class="pnl box af" id="upf" novalidate><h3>تغییر رمز یک کاربر</h3><label>نام کاربری<input id="upu" dir="ltr" autocomplete="off"></label><label>رمز جدید<input id="upn" type="password" dir="ltr" autocomplete="new-password"></label><p class="err" id="uperr" role="alert"></p><button class="btn" type="submit">تغییر رمز کاربر</button></form>
+</section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><span id="dt">سبد خرید</span><button class="x" type="button" id="dx" aria-label="بستن">✕</button></div><ul class="items" id="items"></ul><div class="df" id="df"><div class="tot"><span>جمع کل</span><span id="sum"></span></div><button class="btn" type="button" id="pay">ادامه‌ی خرید</button></div></dialog>
 <div class="toast box" id="toast" role="status"></div>
